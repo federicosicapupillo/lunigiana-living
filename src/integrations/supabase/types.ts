@@ -32,6 +32,7 @@ export type Database = {
           score: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           cited_url?: string | null
@@ -73,21 +74,22 @@ export type Database = {
           created_at: string
           id: string
           period_end: string
-          report: Json
+          report: NonNullable<Json>
           site_url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
           period_end: string
-          report: Json
+          report: NonNullable<Json>
           site_url: string
         }
         Update: {
           created_at?: string
           id?: string
           period_end?: string
-          report?: Json
+          report?: NonNullable<Json>
           site_url?: string
         }
         Relationships: []
@@ -102,9 +104,10 @@ export type Database = {
           id: string
           image_ids: string[]
           outcome: string
-          payload: Json
+          payload: NonNullable<Json>
           property_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -114,7 +117,7 @@ export type Database = {
           id?: string
           image_ids?: string[]
           outcome?: string
-          payload: Json
+          payload: NonNullable<Json>
           property_id: string
         }
         Update: {
@@ -126,7 +129,7 @@ export type Database = {
           id?: string
           image_ids?: string[]
           outcome?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           property_id?: string
         }
         Relationships: [
@@ -165,6 +168,7 @@ export type Database = {
           utm_medium: string | null
           utm_source: string | null
         }
+        ComputedFields: never
         Insert: {
           appointment_at?: string | null
           budget_range?: string | null
@@ -270,7 +274,7 @@ export type Database = {
           location_description_en: string | null
           longitude: number | null
           municipality: string | null
-          occasione_settings: Json
+          occasione_settings: NonNullable<Json>
           panoramic_view: boolean
           postal_code: string | null
           price: number | null
@@ -295,6 +299,7 @@ export type Database = {
           title_en: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           ai_audio_transcript?: string | null
@@ -339,7 +344,7 @@ export type Database = {
           location_description_en?: string | null
           longitude?: number | null
           municipality?: string | null
-          occasione_settings?: Json
+          occasione_settings?: NonNullable<Json>
           panoramic_view?: boolean
           postal_code?: string | null
           price?: number | null
@@ -408,7 +413,7 @@ export type Database = {
           location_description_en?: string | null
           longitude?: number | null
           municipality?: string | null
-          occasione_settings?: Json
+          occasione_settings?: NonNullable<Json>
           panoramic_view?: boolean
           postal_code?: string | null
           price?: number | null
@@ -449,6 +454,7 @@ export type Database = {
           tone_of_voice: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           description_en?: string | null
           edited_description?: string | null
@@ -493,6 +499,7 @@ export type Database = {
           id: string
           property_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           feature_name: string
@@ -557,6 +564,7 @@ export type Database = {
           use_rendered: boolean
           visual_target: string | null
         }
+        ComputedFields: never
         Insert: {
           alt_text?: string | null
           created_at?: string
@@ -653,7 +661,7 @@ export type Database = {
           language: string | null
           lead_id: string | null
           page_path: string
-          payload: Json
+          payload: NonNullable<Json>
           property_code: string | null
           property_id: string | null
           session_id: string
@@ -662,6 +670,7 @@ export type Database = {
           utm_medium: string | null
           utm_source: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_name: string
@@ -669,7 +678,7 @@ export type Database = {
           language?: string | null
           lead_id?: string | null
           page_path: string
-          payload?: Json
+          payload?: NonNullable<Json>
           property_code?: string | null
           property_id?: string | null
           session_id: string
@@ -685,7 +694,7 @@ export type Database = {
           language?: string | null
           lead_id?: string | null
           page_path?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           property_code?: string | null
           property_id?: string | null
           session_id?: string
@@ -711,6 +720,7 @@ export type Database = {
           updated_by: string | null
           value: string
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
@@ -733,6 +743,7 @@ export type Database = {
           target_lang: string
           translated_text: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           source_hash: string
@@ -756,6 +767,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -782,7 +794,7 @@ export type Database = {
         }
         Returns: boolean
       }
-      jarvis_internal_key: { Args: never; Returns: string }
+      jarvis_internal_key: { Args: Record<PropertyKey, never>; Returns: string }
     }
     Enums: {
       app_role: "admin" | "editor"
