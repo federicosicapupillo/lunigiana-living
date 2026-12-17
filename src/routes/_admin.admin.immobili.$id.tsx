@@ -316,7 +316,12 @@ function PropertyEditor() {
           );
     const { error } = await supabase
       .from("properties")
-      .update({ ...current, reference_code: referenceCode, slug })
+      .update({
+        ...current,
+        occasione_settings: current.occasione_settings ?? {},
+        reference_code: referenceCode,
+        slug,
+      })
       .eq("id", id);
     if (error) {
       toast.error(isDuplicateReferenceError(error) ? REFERENCE_DUPLICATE_MESSAGE : error.message);
